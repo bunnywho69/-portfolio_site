@@ -3,16 +3,16 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Award,
-  GraduationCap,
+
+
   Linkedin,
   Mail,
   Play,
 } from "lucide-react";
 
 import portraitUrl from "../img/parag-shewale.jpg?url";
-import degreeUrl from "../img/college degree.pdf?url";
-import mentorAwardUrl from "../img/Student Mentor Award - Fa by iScanner.pdf?url";
+import degreeUrl from "../img/degree.webp";
+import mentorAwardUrl from "../img/student-mentor-award.webp";
 
 const C = {
   void_: "#0A0A0D",
@@ -514,26 +514,25 @@ function AboutSection() {
             I’m Parag Shewale, a Falmouth University graduate working across video editing,
             motion graphics and CG for short films, professional projects and online content.
           </p>
-          <ul className="my-6 divide-y divide-white/15 border-y border-white/15">
-            {[
-              { title: "Post Production and VFX degree", href: degreeUrl, Icon: GraduationCap },
-              { title: "Student Mentor Award", href: mentorAwardUrl, Icon: Award },
-            ].map(({ title, href, Icon }) => (
-              <li key={href}>
-                <a href={href} className="group flex items-center gap-3 py-4 hover:underline">
-                  <Icon size={20} aria-hidden="true" style={{ color: C.practical }} />
-                  <span className="flex-1">{title}</span>
-                  <span className="text-xs" style={{ fontFamily: MONO }}>PDF</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href="/university-work" className="line-link inline-flex items-center gap-3"
+          <a href="/university-work" className="line-link mt-6 inline-flex items-center gap-3"
             style={{ fontFamily: MONO, fontSize: 10, letterSpacing: ".16em", color: C.practical }}>
             VIEW UNIVERSITY WORK <ArrowRight size={14} className="line-arrow" />
           </a>
         </div>
+      </div>
+      <div className="mt-12 grid gap-8 border-t border-white/15 pt-8 md:grid-cols-2">
+        {[
+          { title: "Post Production and VFX degree", src: degreeUrl, height: 2175 },
+          { title: "Student Mentor Award", src: mentorAwardUrl, height: 2264 },
+        ].map(({ title, src, height }) => (
+          <figure key={src} className="min-w-0">
+            <figcaption className="mb-3 text-xl" style={{ fontFamily: BODY, color: C.bone }}>
+              {title}
+            </figcaption>
+            <img src={src} alt={`Parag Shewale’s ${title}`} width={1600} height={height}
+              loading="lazy" decoding="async" className="block h-auto w-full" />
+          </figure>
+        ))}
       </div>
     </section>
   );
