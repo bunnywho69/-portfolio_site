@@ -10,7 +10,7 @@ import {
   Play,
 } from "lucide-react";
 
-import portraitUrl from "../img/profile pic.JPG?url";
+import portraitUrl from "../img/parag-shewale.jpg?url";
 import degreeUrl from "../img/college degree.pdf?url";
 import mentorAwardUrl from "../img/Student Mentor Award - Fa by iScanner.pdf?url";
 

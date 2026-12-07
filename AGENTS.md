@@ -1,16 +1,15 @@
 # Portfolio site design
 
-React + Vite + Tailwind CSS project running inside Figma Make.
+Standalone React, Vite and Tailwind CSS portfolio.
 
 ## Development Server
 
-A Vite development server is always running on `$PORT` (default 8443). Source changes
-are reflected through hot reload.
+Run `pnpm dev` for local development, `pnpm build` to create dist, and `pnpm preview` to serve the production build.
 
 ## Key Files
 
 - `src/main.tsx` - Browser entry point
-- `vite.figma.config.ts` - Figma Make wrapper configuration
+- `vite.config.ts` - Vite configuration
 - `.mise.toml` - Toolchain versions
 
 ## Project Guidelines

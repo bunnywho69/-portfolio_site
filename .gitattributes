@@ -148,3 +148,4 @@
 # Ship the portfolio credentials as ordinary binaries for static hosting.
 "src/img/college degree.pdf" -filter -diff -merge -text
 "src/img/Student Mentor Award - Fa by iScanner.pdf" -filter -diff -merge -text
+"src/img/parag-shewale.jpg" -filter -diff -merge -text
