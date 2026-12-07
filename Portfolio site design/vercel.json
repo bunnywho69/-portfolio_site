@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/professional-work", "destination": "/index.html" },
+    { "source": "/university-work", "destination": "/index.html" }
+  ]
+}
