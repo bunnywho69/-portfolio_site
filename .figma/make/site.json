@@ -1,0 +1,10 @@
+{
+  "description": "Showcases a video editor's portfolio with a cinematic, interactive timeline navigation and dynamic project displays tailored for creative professionals.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
