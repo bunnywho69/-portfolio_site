@@ -151,3 +151,6 @@
 "src/img/parag-shewale.jpg" -filter -diff -merge -text
 src/img/degree.webp -filter -diff -merge -text
 src/img/student-mentor-award.webp -filter -diff -merge -text
+src/img/gallery/*.jpg -filter -diff -merge -text
+src/img/student-mentor-upright.jpg -filter -diff -merge -text
+uni_projects/*.png -filter -diff -merge -text

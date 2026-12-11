@@ -7,12 +7,16 @@ import {
 
   Linkedin,
   Mail,
-  Play,
+
 } from "lucide-react";
 
+import { Gallery, ImagePreview, VideoPlayer, cod, film, placementFilms, selections } from "./components/PortfolioMedia";
+import { TrackList, hitlist } from "./components/TrackList";
+import waterFrames from "../../uni_projects/Screenshot 2026-12-11 184837.png";
+import wildlifeFrames from "../../uni_projects/Screenshot 2026-12-11 184846.png";
 import portraitUrl from "../img/parag-shewale.jpg?url";
 import degreeUrl from "../img/degree.webp";
-import mentorAwardUrl from "../img/student-mentor-award.webp";
+import mentorAwardUrl from "../img/student-mentor-upright.jpg";
 
 const C = {
   void_: "#0A0A0D",
@@ -82,10 +86,11 @@ const GLOBAL_CSS = `
   }
 `;
 
-type PageKind = "home" | "professional" | "university";
+type PageKind = "home" | "professional" | "university" | "internships";
 
 function getPage(): PageKind {
   const path = window.location.pathname.replace(/\/+$/, "");
+  if (path === "/internships") return "internships";
   if (path === "/professional-work") return "professional";
   if (path === "/university-work") return "university";
   return "home";
@@ -104,19 +109,20 @@ function useSEO(page: PageKind) {
         description:
           "Professional video editing, motion graphics, short film and internship work by Parag Shewale.",
       },
+      internships: { title: "Falmouth Micro-Internship - Parag Shewale", description: "Motion graphics for Falmouth University’s employability team, July–October 2024." },
       university: {
         title: "Falmouth University Work — Parag Shewale",
         description:
-          "University projects by Parag Shewale from the Falmouth University Post Production and VFX programme.",
+          "Films and colour-grading work by Parag Shewale at Falmouth University.",
       },
     }[page];
 
     document.title = pageMeta.title;
     document.documentElement.lang = "en";
 
-    const setMeta = (attrs: Record<string, string>) => {
-      const key = attrs.property ? "property" : "name";
-      const value = attrs.property ?? attrs.name;
+    const setMeta = (attrs: { name: string; content: string } | { property: string; content: string }) => {
+      const key = "property" in attrs ? "property" : "name";
+      const value = "property" in attrs ? attrs.property : attrs.name;
       let element = document.querySelector<HTMLMetaElement>(`meta[${key}="${value}"]`);
       if (!element) {
         element = document.createElement("meta");
@@ -382,7 +388,7 @@ function HeroSection() {
           </p>
         </div>
         <p className="max-w-lg leading-relaxed" style={{ fontFamily: BODY, fontSize: 16, color: C.static_ }}>
-          Video editing, motion graphics and CG generalist. Based online, working globally.
+          I edit short films and design motion graphics for music videos, esports broadcasts and university films.
         </p>
       </div>
     </div>
@@ -461,22 +467,22 @@ function WorkSection() {
           href="/professional-work"
           title="Professional Work"
           eyebrow="CLIENTS · INTERNSHIPS · SHORT FILM"
-          description="A dedicated archive for professional projects, placements and completed work."
+          description="Watch Move On, explore Call of Duty: Mobile graphics, and see my Falmouth internship films."
           image="https://img.youtube.com/vi/YLi9uxVK8XQ/maxresdefault.jpg"
         />
         <WorkCard
           href={YOUTUBE}
           title="Content Archive"
           eyebrow="PAST CONTENT · YOUTUBE"
-          description="An archive of previously created edits and channel content."
+          description="Browse earlier edits on my YouTube channel."
           image="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=1000&h=1200&fit=crop&auto=format"
           external
         />
         <WorkCard
           href="/university-work"
-          title="University Work"
+          title="Falmouth University"
           eyebrow="FALMOUTH · POST PRODUCTION & VFX"
-          description="Course projects, experiments and work produced at Falmouth University."
+          description="Watch my university films and explore colour-grading comparisons from the footage."
           accent
         />
       </div>
@@ -498,6 +504,16 @@ function SectionKicker({ timecode, label }: { timecode: string; label: string })
   );
 }
 
+function CredentialLinks() {
+  return (
+    <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/15 pt-6">
+        {[{ title: "Post Production and VFX degree", src: degreeUrl }, { title: "Student Mentor Award", src: mentorAwardUrl }].map(({ title, src }) => (
+          <div key={title}><ImagePreview title={title} src={src}><span className="credential-link">{title} <ArrowUpRight size={16} /></span></ImagePreview></div>
+        ))}
+      </div>
+  );
+}
+
 function AboutSection() {
   return (
     <section className="px-6 md:px-14" aria-labelledby="about-heading">
@@ -512,28 +528,16 @@ function AboutSection() {
           </h2>
           <p className="mt-5 max-w-xl leading-relaxed" style={{ color: C.bone }}>
             I’m Parag Shewale, a Falmouth University graduate working across video editing,
-            motion graphics and CG for short films, professional projects and online content.
+            motion graphics and CG. Freelance editing taught me to work directly with clients and turn their feedback into revisions.
           </p>
           <a href="/university-work" className="line-link mt-6 inline-flex items-center gap-3"
             style={{ fontFamily: MONO, fontSize: 10, letterSpacing: ".16em", color: C.practical }}>
-            VIEW UNIVERSITY WORK <ArrowRight size={14} className="line-arrow" />
+            EXPLORE FALMOUTH <ArrowRight size={14} className="line-arrow" />
           </a>
         </div>
       </div>
-      <div className="mt-12 grid gap-8 border-t border-white/15 pt-8 md:grid-cols-2">
-        {[
-          { title: "Post Production and VFX degree", src: degreeUrl, height: 2175 },
-          { title: "Student Mentor Award", src: mentorAwardUrl, height: 2264 },
-        ].map(({ title, src, height }) => (
-          <figure key={src} className="min-w-0">
-            <figcaption className="mb-3 text-xl" style={{ fontFamily: BODY, color: C.bone }}>
-              {title}
-            </figcaption>
-            <img src={src} alt={`Parag Shewale’s ${title}`} width={1600} height={height}
-              loading="lazy" decoding="async" className="block h-auto w-full" />
-          </figure>
-        ))}
-      </div>
+      <CredentialLinks />
+      <p className="work-intro mt-5">Languages: Hindi and Marathi (native), English (proficient).</p>
     </section>
   );
 }
@@ -707,143 +711,90 @@ function PageHeader({ index, title }: { index: string; title: string }) {
   );
 }
 
-function PlaceholderCard({
-  number,
-  title,
-  copy,
-}: {
-  number: string;
-  title: string;
-  copy: string;
-}) {
-  return (
-    <article
-      className="min-h-[280px] p-6 flex flex-col justify-between"
-      style={{ background: "linear-gradient(145deg, #1b1b21, #111115)", border: "1px solid rgba(99,99,109,.16)" }}
-    >
-      <span style={{ fontFamily: MONO, fontSize: 9, color: C.practical, letterSpacing: ".18em" }}>{number}</span>
-      <div>
-        <h2 className="uppercase mb-3" style={{ fontFamily: DISPLAY, fontSize: 32, lineHeight: 1, color: C.bone }}>
-          {title}
-        </h2>
-        <p style={{ fontFamily: BODY, fontSize: 13, lineHeight: 1.7, color: C.static_ }}>{copy}</p>
-      </div>
-    </article>
-  );
+function ProfessionalPage() {
+  return <>
+    <PageHeader index="01" title="PROFESSIONAL WORK" />
+    <main className="media-page">
+
+      <h1>Professional work</h1>
+      <div style={{ maxWidth: "48rem" }}><VideoPlayer item={film} label="Move On · Short film" /></div>
+      <nav className="work-nav" aria-label="Explore professional work">
+        <a href="#cod-projects"><strong>Professional projects ↘</strong>Call of Duty Mobile · Video Design / GFX by It’s Bunny Editz</a>
+        <a href="/internships"><strong>Internships →</strong>Motion graphics for Falmouth University’s employability team</a>
+      </nav>
+      <section className="work-block" id="cod-projects">
+        <p className="media-kicker">Mutation eSports · January 2022 – October 2023</p>
+        <h2>Call of Duty: Mobile India Hitlist</h2>
+        <p className="work-intro">At Mutation eSports I worked as a video and graphic designer, editing tournament videos and adapting artwork for posters, thumbnails and broadcasts. I revised cuts and graphics around team feedback to meet event deadlines. My video design and graphics credit appears under the name <strong>It’s Bunny Editz</strong>.</p>
+        <h3 className="mt-5 mb-2 font-semibold">Unity · Production credits</h3>
+        <dl className="mb-6 grid grid-cols-[max-content_1fr] gap-x-5 gap-y-1 text-sm">
+          <dt>Video design / GFX</dt><dd>It’s Bunny Editz (Parag Shewale)</dd>
+          <dt>Vocals &amp; lyrics</dt><dd>Nasty Ninja</dd>
+          <dt>Producer</dt><dd>Madplug Official</dd>
+          <dt>Project head</dt><dd>Kyle Beale (Mutation Esports)</dd>
+        </dl>
+        <div style={{ maxWidth: "48rem" }}><VideoPlayer item={cod} label="Play the COD playlist" /></div>
+        <TrackList tracks={hitlist} list={cod.playlistId!} title="Call of Duty: Mobile India Hitlist" />
+        <div className="video-grid">{selections.map(item => <VideoPlayer key={item.videoId} item={item} />)}</div>
+      </section>
+      <Gallery />
+      <Footer />
+    </main>
+  </>;
 }
 
-function ProfessionalPage() {
-  return (
-    <>
-      <PageHeader index="01" title="PROFESSIONAL WORK" />
-      <main>
-        <section className="px-6 md:px-14 pt-20 pb-16">
-          <SectionKicker timecode="00:01:08:04" label="PROFESSIONAL ARCHIVE" />
-          <h1
-            className="uppercase tracking-tighter max-w-5xl"
-            style={{ fontFamily: DISPLAY, fontSize: "clamp(64px, 12vw, 156px)", lineHeight: 0.85, color: C.bone }}
-          >
-            Work in
-            <br />
-            <span style={{ color: C.signal }}>the field.</span>
-          </h1>
-          <p className="max-w-xl mt-8 leading-relaxed" style={{ fontFamily: BODY, fontSize: 16, color: C.static_ }}>
-            Professional projects, internships and selected short film work. More project links, photographs
-            and credits will be added here.
-          </p>
-        </section>
-        <section className="px-6 md:px-14 pb-24">
-          <a
-            href={MOVE_ON}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-card group detail-grid grid grid-cols-[1.3fr_.7fr] min-h-[430px]"
-            style={{ background: C.panel }}
-          >
-            <div className="relative overflow-hidden min-h-[300px]">
-              <img
-                src="https://img.youtube.com/vi/YLi9uxVK8XQ/maxresdefault.jpg"
-                alt="Move On short film thumbnail"
-                className="project-image absolute inset-0 w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 flex items-center justify-center" style={{ background: "rgba(10,10,13,.18)" }}>
-                <div
-                  className="w-14 h-14 rounded-full flex items-center justify-center"
-                  style={{ background: "rgba(255,59,92,.92)" }}
-                >
-                  <Play size={19} fill={C.bone} style={{ color: C.bone, marginLeft: 3 }} />
-                </div>
-              </div>
-            </div>
-            <div className="p-7 md:p-10 flex flex-col justify-between">
-              <span style={{ fontFamily: MONO, fontSize: 9, color: C.practical, letterSpacing: ".18em" }}>
-                SHORT FILM · WATCH ON YOUTUBE
-              </span>
-              <div>
-                <h2 className="uppercase" style={{ fontFamily: DISPLAY, fontSize: 64, lineHeight: 1, color: C.bone }}>
-                  Move On
-                </h2>
-                <p className="mt-4 leading-relaxed" style={{ fontFamily: BODY, fontSize: 14, color: C.static_ }}>
-                  Selected short film work. Open the film on YouTube to watch.
-                </p>
-              </div>
-              <span className="flex items-center gap-2" style={{ fontFamily: MONO, fontSize: 9, color: C.signal }}>
-                VIEW FILM <ArrowUpRight size={13} />
-              </span>
-            </div>
-          </a>
-          <div className="grid md:grid-cols-2 gap-[10px] mt-[10px]">
-            <PlaceholderCard
-              number="02"
-              title="Professional Projects"
-              copy="Reserved for project photography, links, roles and production credits."
-            />
-            <PlaceholderCard
-              number="03"
-              title="Internships"
-              copy="Reserved for internship experience, organisations, responsibilities and outcomes."
-            />
-          </div>
-        </section>
-        <div className="px-6 md:px-14 pb-8">
-          <Footer />
+function InternshipPage() {
+  return <>
+    <PageHeader index="03" title="INTERNSHIPS" />
+    <main className="media-page">
+      <a className="player-link" href="/professional-work">← Professional work</a>
+      <section className="work-block">
+        <p className="media-kicker">Video editor intern · July – October 2024</p>
+        <h1>Falmouth University</h1>
+        <p className="work-intro">During my micro-internship with the employability team, I made animated titles and lower thirds in Adobe After Effects. I revised the graphics around the team’s feedback and tracked my time across each round of edits.</p>
+        <h2 className="mt-8 mb-4">Internship videos</h2>
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
+          {placementFilms.map(item => (
+            <figure key={item.videoId}>
+              <VideoPlayer item={item} label={item.title + " · " + item.time} />
+              <figcaption className="work-intro mt-3">{item.description}</figcaption>
+            </figure>
+          ))}
         </div>
-      </main>
-    </>
-  );
+      </section>
+      <Footer />
+    </main>
+  </>;
 }
 
 function UniversityPage() {
-  return (
-    <>
-      <PageHeader index="02" title="FALMOUTH UNIVERSITY" />
-      <main>
-        <section className="px-6 md:px-14 pt-20 pb-16">
-          <SectionKicker timecode="00:03:12:18" label="UNIVERSITY ARCHIVE" />
-          <h1
-            className="uppercase tracking-tighter max-w-6xl"
-            style={{ fontFamily: DISPLAY, fontSize: "clamp(58px, 11vw, 148px)", lineHeight: 0.86, color: C.bone }}
-          >
-            Falmouth
-            <br />
-            <span style={{ color: C.practical }}>University.</span>
-          </h1>
-          <p className="max-w-xl mt-8 leading-relaxed" style={{ fontFamily: BODY, fontSize: 16, color: C.static_ }}>
-            Post Production and VFX graduate 2026. This page is ready for course projects, breakdowns,
-            photographs and final films as they are uploaded.
-          </p>
-        </section>
-        <section className="px-6 md:px-14 pb-24 grid md:grid-cols-3 gap-[10px]">
-          <PlaceholderCard number="01" title="Post Production" copy="Editing, finishing and post-production work." />
-          <PlaceholderCard number="02" title="VFX & CG" copy="Compositing, visual effects and CG project work." />
-          <PlaceholderCard number="03" title="Final Projects" copy="Major university projects and completed films." />
-        </section>
-        <div className="px-6 md:px-14 pb-8">
-          <Footer />
+  return <>
+    <PageHeader index="02" title="FALMOUTH UNIVERSITY" />
+    <main className="media-page">
+      <p className="media-kicker">Falmouth University · 2023–2026</p>
+      <h1>University projects</h1>
+      <p className="work-intro">Selected video work from my Post Production &amp; Visual Effects degree at Falmouth.</p>
+      <section className="work-block max-w-3xl">
+        <h2>University film</h2>
+        <VideoPlayer item={{ title: "University film", videoId: "fgRTg-QpRAM" }} />
+      </section>
+      <section className="work-block">
+        <h2>Colour-grading study</h2>
+        <p className="work-intro mb-5">Compare the blue and green tones in the underwater footage, then look at how contrast changes the reflections on the surface.</p>
+        <div className="grid items-start gap-5 lg:grid-cols-[1.5fr_1fr]">
+          <VideoPlayer item={{ title: "Colour-grading study", videoId: "QrwlGg7pAas" }} />
+          <div className="grid grid-cols-2 gap-3">
+            {[{ src: waterFrames, title: "Surface water and schooling fish" }, { src: wildlifeFrames, title: "Aquatic wildlife and reflected branches" }].map(({ src, title }) => (
+              <figure key={src}><ImagePreview title={title} src={src}><img loading="lazy" src={src} alt={title} className="w-full h-auto" /></ImagePreview>
+                <figcaption className="mt-2 text-sm">{title}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
-      </main>
-    </>
-  );
+      </section>
+      <Footer />
+    </main>
+  </>;
 }
 
 export default function App() {
@@ -864,6 +815,7 @@ export default function App() {
       <style>{GLOBAL_CSS}</style>
       {!prefersReduced && <GrainOverlay />}
       {page === "professional" && <ProfessionalPage />}
+      {page === "internships" && <InternshipPage />}
       {page === "university" && <UniversityPage />}
       {page === "home" && <HomePage prefersReduced={prefersReduced} />}
     </div>
