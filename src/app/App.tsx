@@ -775,14 +775,15 @@ function UniversityPage() {
       <h1>University projects</h1>
       <p className="work-intro">Selected video work from my Post Production &amp; Visual Effects degree at Falmouth.</p>
       <section className="work-block max-w-3xl">
-        <h2>University film</h2>
-        <VideoPlayer item={{ title: "University film", videoId: "fgRTg-QpRAM" }} />
+        <h2>Title Animation Project</h2>
+        <p className="work-intro mb-5">For this university project, I explored how a title reads in motion. The focus is on when the lettering appears, how long it stays on screen and how that timing sets the pace of the opening.</p>
+        <VideoPlayer item={{ title: "Title Animation Project", videoId: "fgRTg-QpRAM" }} />
       </section>
       <section className="work-block">
-        <h2>Colour-grading study</h2>
-        <p className="work-intro mb-5">Compare the blue and green tones in the underwater footage, then look at how contrast changes the reflections on the surface.</p>
+        <h2>Colour Grading Project</h2>
+        <p className="work-intro mb-5">I graded an underwater short film for this project. The stills alongside the film show how the grade changes the appearance of the water and the fish within it.</p>
         <div className="grid items-start gap-5 lg:grid-cols-[1.5fr_1fr]">
-          <VideoPlayer item={{ title: "Colour-grading study", videoId: "QrwlGg7pAas" }} />
+          <VideoPlayer item={{ title: "Colour Grading Project", videoId: "QrwlGg7pAas" }} />
           <div className="grid grid-cols-2 gap-3">
             {[{ src: waterFrames, title: "Surface water and schooling fish" }, { src: wildlifeFrames, title: "Aquatic wildlife and reflected branches" }].map(({ src, title }) => (
               <figure key={src}><ImagePreview title={title} src={src}><img loading="lazy" src={src} alt={title} className="w-full h-auto" /></ImagePreview>
