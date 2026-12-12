@@ -34,7 +34,6 @@ const BODY = "'DM Sans', sans-serif";
 const EMAIL = "paragshewale985@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/parag-shewale-9856032ab/";
 const YOUTUBE = "https://www.youtube.com/channel/UCyB8uaEhIiBbwzn0F3nD8fA";
-const MOVE_ON = "https://www.youtube.com/watch?v=YLi9uxVK8XQ";
 
 const NAV_SECTIONS = [
   { id: "hero", label: "HOME", bg: "#1B151A" },
@@ -85,130 +84,6 @@ const GLOBAL_CSS = `
     .project-card:hover .project-image { animation: none; transform: none; }
   }
 `;
-
-type PageKind = "home" | "professional" | "university" | "internships";
-
-function getPage(): PageKind {
-  const path = window.location.pathname.replace(/\/+$/, "");
-  if (path === "/internships") return "internships";
-  if (path === "/professional-work") return "professional";
-  if (path === "/university-work") return "university";
-  return "home";
-}
-
-function useSEO(page: PageKind) {
-  useEffect(() => {
-    const pageMeta = {
-      home: {
-        title: "Parag Shewale — Video Editing, Motion Graphics & CG Generalist",
-        description:
-          "Portfolio of Parag Shewale, a video editor, motion graphics artist and CG generalist. Falmouth University Post Production and VFX graduate 2026.",
-      },
-      professional: {
-        title: "Professional Work — Parag Shewale",
-        description:
-          "Professional video editing, motion graphics, short film and internship work by Parag Shewale.",
-      },
-      internships: { title: "Falmouth Micro-Internship - Parag Shewale", description: "Motion graphics for Falmouth University’s employability team, July–October 2024." },
-      university: {
-        title: "Falmouth University Work — Parag Shewale",
-        description:
-          "Films and colour-grading work by Parag Shewale at Falmouth University.",
-      },
-    }[page];
-
-    document.title = pageMeta.title;
-    document.documentElement.lang = "en";
-
-    const setMeta = (attrs: { name: string; content: string } | { property: string; content: string }) => {
-      const key = "property" in attrs ? "property" : "name";
-      const value = "property" in attrs ? attrs.property : attrs.name;
-      let element = document.querySelector<HTMLMetaElement>(`meta[${key}="${value}"]`);
-      if (!element) {
-        element = document.createElement("meta");
-        document.head.appendChild(element);
-      }
-      Object.entries(attrs).forEach(([name, content]) => element?.setAttribute(name, content));
-    };
-
-    const canonical = `${window.location.origin}${window.location.pathname}`;
-    let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement("link");
-      canonicalLink.rel = "canonical";
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.href = canonical;
-
-    [
-      { name: "description", content: pageMeta.description },
-      {
-        name: "keywords",
-        content:
-          "Parag Shewale, video editor, motion graphics, CG generalist, short film editor, content editing, post production, VFX, Falmouth University",
-      },
-      { name: "author", content: "Parag Shewale" },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-video-preview:-1" },
-      { name: "theme-color", content: C.void_ },
-      { property: "og:type", content: "website" },
-      { property: "og:title", content: pageMeta.title },
-      { property: "og:description", content: pageMeta.description },
-      { property: "og:url", content: canonical },
-      { property: "og:site_name", content: "Parag Shewale Portfolio" },
-      { property: "og:image", content: "https://img.youtube.com/vi/YLi9uxVK8XQ/maxresdefault.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: pageMeta.title },
-      { name: "twitter:description", content: pageMeta.description },
-    ].forEach(setMeta);
-
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": `${window.location.origin}/#parag-shewale`,
-      name: "Parag Shewale",
-      jobTitle: "Video Editor, Motion Graphics Artist and CG Generalist",
-      description: pageMeta.description,
-      url: window.location.origin,
-      email: `mailto:${EMAIL}`,
-      sameAs: [LINKEDIN],
-      knowsAbout: [
-        "Video Editing",
-        "Motion Graphics",
-        "Computer Graphics",
-        "Short Film",
-        "Content Creation",
-        "Post Production",
-        "Visual Effects",
-      ],
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "Falmouth University",
-        url: "https://www.falmouth.ac.uk",
-      },
-      hasCredential: {
-        "@type": "EducationalOccupationalCredential",
-        name: "Post Production and VFX",
-        recognizedBy: { "@type": "CollegeOrUniversity", name: "Falmouth University" },
-        temporalCoverage: "2026",
-      },
-      workExample: {
-        "@type": "VideoObject",
-        name: "Move On",
-        url: MOVE_ON,
-        thumbnailUrl: "https://img.youtube.com/vi/YLi9uxVK8XQ/maxresdefault.jpg",
-      },
-    };
-
-    let script = document.querySelector<HTMLScriptElement>('script[data-seo="parag-shewale"]');
-    if (!script) {
-      script = document.createElement("script");
-      script.type = "application/ld+json";
-      script.dataset.seo = "parag-shewale";
-      document.head.appendChild(script);
-    }
-    script.textContent = JSON.stringify(schema);
-  }, [page]);
-}
 
 function GrainOverlay() {
   return (
@@ -387,9 +262,6 @@ function HeroSection() {
             VIDEO EDITOR &amp; CG GENERALIST
           </p>
         </div>
-        <p className="max-w-lg leading-relaxed" style={{ fontFamily: BODY, fontSize: 16, color: C.static_ }}>
-          I edit short films and design motion graphics for music videos, esports broadcasts and university films.
-        </p>
       </div>
     </div>
   );
@@ -483,7 +355,7 @@ function WorkSection() {
           title="Falmouth University"
           eyebrow="FALMOUTH · POST PRODUCTION & VFX"
           description="Watch my university films and explore colour-grading comparisons from the footage."
-          accent
+          image="https://i.ytimg.com/vi/fgRTg-QpRAM/hq2.jpg"
         />
       </div>
     </section>
@@ -524,11 +396,15 @@ function AboutSection() {
         <div>
           <h2 id="about-heading" className="uppercase tracking-tight"
             style={{ fontFamily: DISPLAY, fontSize: "clamp(44px, 7vw, 100px)", lineHeight: 1, color: C.bone }}>
-            Edit. Design. <span style={{ color: C.practical }}>Build.</span>
+            About <span style={{ color: C.practical }}>me.</span>
           </h2>
           <p className="mt-5 max-w-xl leading-relaxed" style={{ color: C.bone }}>
-            I’m Parag Shewale, a Falmouth University graduate working across video editing,
-            motion graphics and CG. Freelance editing taught me to work directly with clients and turn their feedback into revisions.
+            I'm Parag Shewale, a creative and detail-oriented Post-Production &amp; Visual Effects
+            graduate from Falmouth University, with hands-on experience in video editing, motion
+            graphics, and CG Generalist. Proven ability to deliver high-quality work under tight
+            deadlines, communicate effectively with clients through freelancing, and apply feedback
+            constructively. Seeking an entry-level opportunity to further develop professional skills
+            in a dynamic environment.
           </p>
           <a href="/university-work" className="line-link mt-6 inline-flex items-center gap-3"
             style={{ fontFamily: MONO, fontSize: 10, letterSpacing: ".16em", color: C.practical }}>
@@ -722,7 +598,7 @@ function ProfessionalPage() {
         <a href="#cod-projects"><strong>Professional projects ↘</strong>Call of Duty Mobile · Video Design / GFX by It’s Bunny Editz</a>
         <a href="/internships"><strong>Internships →</strong>Motion graphics for Falmouth University’s employability team</a>
       </nav>
-      <section className="work-block" id="cod-projects">
+      <section className="work-block" id="cod-projects" style={{ scrollMarginTop: 84 }}>
         <p className="media-kicker">Mutation eSports · January 2022 – October 2023</p>
         <h2>Call of Duty: Mobile India Hitlist</h2>
         <p className="work-intro">At Mutation eSports I worked as a video and graphic designer, editing tournament videos and adapting artwork for posters, thumbnails and broadcasts. I revised cuts and graphics around team feedback to meet event deadlines. My video design and graphics credit appears under the name <strong>It’s Bunny Editz</strong>.</p>
@@ -767,13 +643,24 @@ function InternshipPage() {
   </>;
 }
 
+function GradingStill({ src, title }: { src: string; title: string }) {
+  return (
+    <figure className="mx-auto w-full max-w-xs border border-white/10 bg-[#17171c] p-2">
+      <ImagePreview title={title} src={src}>
+        <img loading="lazy" src={src} alt={title} className="block aspect-[2/3] w-full object-contain" />
+      </ImagePreview>
+      <figcaption className="mt-2 min-h-[3em] px-1 text-sm leading-normal">{title}</figcaption>
+    </figure>
+  );
+}
+
 function UniversityPage() {
   return <>
     <PageHeader index="02" title="FALMOUTH UNIVERSITY" />
     <main className="media-page">
       <p className="media-kicker">Falmouth University · 2023–2026</p>
       <h1>University projects</h1>
-      <p className="work-intro">Selected video work from my Post Production &amp; Visual Effects degree at Falmouth.</p>
+        <p className="work-intro">Selected work in title animation, colour grading, documentary graphics and sound design from my Post Production &amp; Visual Effects degree at Falmouth.</p>
       <section className="work-block max-w-3xl">
         <h2>Title Animation Project</h2>
         <p className="work-intro mb-5">For this university project, I explored how a title reads in motion. The focus is on when the lettering appears, how long it stays on screen and how that timing sets the pace of the opening.</p>
@@ -782,26 +669,39 @@ function UniversityPage() {
       <section className="work-block">
         <h2>Colour Grading Project</h2>
         <p className="work-intro mb-5">I graded an underwater short film for this project. The stills alongside the film show how the grade changes the appearance of the water and the fish within it.</p>
-        <div className="grid items-start gap-5 lg:grid-cols-[1.5fr_1fr]">
+        <div className="grid items-center gap-4 md:grid-cols-[1fr_2.6fr_1fr]">
+          <GradingStill src={waterFrames} title="Surface water and schooling fish" />
           <VideoPlayer item={{ title: "Colour Grading Project", videoId: "QrwlGg7pAas" }} />
-          <div className="grid grid-cols-2 gap-3">
-            {[{ src: waterFrames, title: "Surface water and schooling fish" }, { src: wildlifeFrames, title: "Aquatic wildlife and reflected branches" }].map(({ src, title }) => (
-              <figure key={src}><ImagePreview title={title} src={src}><img loading="lazy" src={src} alt={title} className="w-full h-auto" /></ImagePreview>
-                <figcaption className="mt-2 text-sm">{title}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <GradingStill src={wildlifeFrames} title="Aquatic wildlife and reflected branches" />
         </div>
       </section>
-      <Footer />
-    </main>
-  </>;
-}
+        <div className="work-block grid gap-8 border-t border-white/15 pt-8 md:grid-cols-2">
+          <section>
+            <VideoPlayer
+              item={{
+                title: "Doc Rowe (Motion Graphics)",
+                videoId: "xhDKACMpYVY",
+              }}
+              label="Doc Rowe · 2:26"
+            />
+            <h2 className="mt-4">Doc Rowe (Motion Graphics)</h2>
+            <p className="work-intro mt-2">For this second-year documentary project, I designed and animated medieval-inspired graphics for the Doc Rowe documentary.</p>
+          </section>
+          <section>
+            <VideoPlayer item={{ title: "Ghost in the Shell Sound Design", videoId: "QwnxPVCHelI" }} label="Sound design · 3:15" />
+            <h2 className="mt-4">Ghost in the Shell Sound Design</h2>
+            <p className="work-intro mt-2">My sound design for a sequence from <em>Ghost in the Shell</em>. Listen for how the sound follows the action and the cuts between shots.</p>
+          </section>
+        </div>
+        <Footer />
+      </main>
+    </>;
+  }
 
-export default function App() {
-  const page = getPage();
+export default function App({ pathname = window.location.pathname }: { pathname?: string }) {
+  const page = pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
   const [prefersReduced, setPrefersReduced] = useState(false);
-  useSEO(page);
+
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -815,10 +715,10 @@ export default function App() {
     <div className="min-h-screen bg-background text-foreground" style={{ fontFamily: BODY }}>
       <style>{GLOBAL_CSS}</style>
       {!prefersReduced && <GrainOverlay />}
-      {page === "professional" && <ProfessionalPage />}
-      {page === "internships" && <InternshipPage />}
-      {page === "university" && <UniversityPage />}
-      {page === "home" && <HomePage prefersReduced={prefersReduced} />}
+      {page === "/professional-work" && <ProfessionalPage />}
+      {page === "/internships" && <InternshipPage />}
+      {page === "/university-work" && <UniversityPage />}
+      {(page === "/" || page === "/index") && <HomePage prefersReduced={prefersReduced} />}
     </div>
   );
 }

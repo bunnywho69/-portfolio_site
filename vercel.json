@@ -1,16 +1,14 @@
 {
-  "rewrites": [
+  "buildCommand": "npm run build",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
     {
-      "source": "/professional-work",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/university-work",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/internships",
-      "destination": "/index.html"
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
     }
   ]
 }
